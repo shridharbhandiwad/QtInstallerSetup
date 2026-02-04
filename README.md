@@ -1,0 +1,2 @@
+# QtInstallerSetup
+qt installer
