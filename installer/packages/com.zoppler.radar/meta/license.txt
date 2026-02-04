@@ -1,0 +1,64 @@
+END USER LICENSE AGREEMENT
+RADAR VISUALIZATION APPLICATION
+
+Copyright (c) 2026 Zoppler Systems. All Rights Reserved.
+
+IMPORTANT - READ CAREFULLY:
+
+This End User License Agreement ("EULA") is a legal agreement between you 
+(either an individual or a single entity) and Zoppler Systems for the 
+Radar Visualization software product identified above, which includes 
+computer software and may include associated media, printed materials, 
+and "online" or electronic documentation ("SOFTWARE PRODUCT").
+
+By installing, copying, or otherwise using the SOFTWARE PRODUCT, you agree 
+to be bound by the terms of this EULA. If you do not agree to the terms 
+of this EULA, do not install or use the SOFTWARE PRODUCT.
+
+GRANT OF LICENSE:
+Zoppler Systems grants you the following rights:
+- Installation and Use: You may install and use the SOFTWARE PRODUCT on 
+  a single computer or workstation.
+- Enterprise Use: Organizations may install the SOFTWARE PRODUCT on 
+  multiple computers as per their enterprise license agreement.
+
+RESTRICTIONS:
+- You may not reverse engineer, decompile, or disassemble the SOFTWARE PRODUCT.
+- You may not rent, lease, or lend the SOFTWARE PRODUCT.
+- You may not redistribute the SOFTWARE PRODUCT without written permission.
+
+COPYRIGHT:
+All title and copyrights in and to the SOFTWARE PRODUCT (including but not 
+limited to any images, photographs, animations, video, audio, music, text, 
+and "applets" incorporated into the SOFTWARE PRODUCT) are owned by 
+Zoppler Systems or its suppliers.
+
+DISCLAIMER OF WARRANTY:
+The SOFTWARE PRODUCT is provided "AS IS" without warranty of any kind, 
+either express or implied, including, but not limited to, the implied 
+warranties of merchantability and fitness for a particular purpose.
+
+LIMITATION OF LIABILITY:
+In no event shall Zoppler Systems be liable for any special, incidental, 
+indirect, or consequential damages whatsoever arising out of the use of 
+or inability to use the SOFTWARE PRODUCT.
+
+SUPPORT AND UPDATES:
+Support and maintenance services are available through Zoppler Systems 
+support channels. Updates may be provided at Zoppler Systems' discretion.
+
+TERMINATION:
+Without prejudice to any other rights, Zoppler Systems may terminate this 
+EULA if you fail to comply with the terms and conditions of this EULA.
+
+GOVERNING LAW:
+This EULA shall be governed by the laws applicable in your jurisdiction.
+
+For questions regarding this EULA, please contact:
+Zoppler Systems
+Email: support@zoppler.com
+Web: https://www.zoppler.com
+
+By clicking "I Agree" or installing this software, you acknowledge that 
+you have read this agreement, understand it, and agree to be bound by 
+its terms and conditions.

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>RadarVisualization</Name>
+    <Version>1.0.0</Version>
+    <Title>Radar Visualization Installer</Title>
+    <Publisher>Zoppler Systems</Publisher>
+    <ProductUrl>https://www.zoppler.com</ProductUrl>
+    <InstallerWindowIcon>installer_icon</InstallerWindowIcon>
+    <InstallerApplicationIcon>installer_icon</InstallerApplicationIcon>
+    <Logo>logo</Logo>
+    
+    <!-- Target directory configuration -->
+    <TargetDir>@ApplicationsDir@/ZopplerRadar</TargetDir>
+    
+    <!-- Start menu configuration -->
+    <StartMenuDir>Zoppler Systems</StartMenuDir>
+    
+    <!-- Maintenance tool configuration -->
+    <MaintenanceToolName>MaintenanceTool</MaintenanceToolName>
+    
+    <!-- Allow non-ASCII characters in paths -->
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+    
+    <!-- Allow space in path -->
+    <AllowSpaceInPath>true</AllowSpaceInPath>
+    
+    <!-- Control script for custom pages (optional) -->
+    <!-- <ControlScript>controlscript.qs</ControlScript> -->
+    
+    <!-- Installer runs as admin on Windows -->
+    <RunProgram>@TargetDir@/RadarVisualization.exe</RunProgram>
+    <RunProgramDescription>Launch Radar Visualization</RunProgramDescription>
+    
+    <!-- Wizard style -->
+    <WizardStyle>Modern</WizardStyle>
+    
+    <!-- Wizard default size -->
+    <WizardDefaultWidth>600</WizardDefaultWidth>
+    <WizardDefaultHeight>450</WizardDefaultHeight>
+    
+    <!-- Repository (leave empty for offline installer) -->
+    <!-- <RemoteRepositories></RemoteRepositories> -->
+    
+    <!-- Uninstaller name -->
+    <Uninstaller>
+        <Name>uninstall</Name>
+    </Uninstaller>
+    
+    <!-- Support for Windows 10/11 -->
+    <TargetConfigurationFile>components.xml</TargetConfigurationFile>
+    
+    <!-- Installer icon (optional, requires .ico file) -->
+    <!-- Place icons in config directory -->
+    
+</Installer>

@@ -1,0 +1,23 @@
+# Qt Installer Framework Build Artifacts
+output/
+installer/packages/*/data/*
+
+# Temp files
+*.tmp
+*.log
+*.bak
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+*.exe
+!build_installer.bat
+!test_installer.bat
+
+# Installer cache
+.installerconfig
+
+# System files
+.DS_Store
