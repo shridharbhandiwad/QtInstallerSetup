@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>Radar Visualization</DisplayName>
+    <Description>Radar Visualization Application by Zoppler Systems - Advanced radar data visualization and analysis tool for professional use.</Description>
+    <Version>1.0.0</Version>
+    <ReleaseDate>2026-02-04</ReleaseDate>
+    
+    <!-- Licenses -->
+    <Licenses>
+        <License name="End User License Agreement" file="license.txt" />
+    </Licenses>
+    
+    <!-- Installation script -->
+    <Script>installscript.qs</Script>
+    
+    <!-- Default installation -->
+    <Default>true</Default>
+    
+    <!-- Cannot be unselected -->
+    <ForcedInstallation>true</ForcedInstallation>
+    
+    <!-- Essential component -->
+    <Essential>true</Essential>
+    
+    <!-- Compressed size (will be calculated automatically) -->
+    <!-- <DownloadableArchives></DownloadableArchives> -->
+    
+    <!-- Dependencies (none for main package) -->
+    <!-- <Dependencies></Dependencies> -->
+    
+    <!-- Virtual component (false for actual installation) -->
+    <Virtual>false</Virtual>
+    
+    <!-- Sort priority -->
+    <SortingPriority>1000</SortingPriority>
+    
+    <!-- Update information -->
+    <UpdateText>Initial release of Radar Visualization application.</UpdateText>
+    
+    <!-- Installation size estimate in KB -->
+    <!-- Will be calculated automatically from data folder -->
+    
+</Package>
