@@ -1,0 +1,485 @@
+================================================================================
+    RADARVISUALIZATION - QT INSTALLER FRAMEWORK SETUP
+    Complete Directory Structure and File Overview
+================================================================================
+
+PROJECT STRUCTURE:
+==================
+
+RadarVisualization-Installer/
+│
+├── installer/                                    [Qt IFW Configuration Root]
+│   ├── config/
+│   │   └── config.xml                           [Main installer configuration]
+│   │       • Installer name, version, publisher
+│   │       • Default installation path
+│   │       • Start menu configuration
+│   │       • Wizard appearance settings
+│   │
+│   └── packages/
+│       └── com.zoppler.radar/                   [Application package]
+│           ├── meta/                            [Package metadata]
+│           │   ├── package.xml                  [Package information]
+│           │   │   • Display name and description
+│           │   │   • Version and release date
+│           │   │   • License reference
+│           │   │   • Installation script reference
+│           │   │
+│           │   ├── installscript.qs             [Installation script]
+│           │   │   • Desktop shortcut creation
+│           │   │   • Start menu shortcuts
+│           │   │   • Registry entries
+│           │   │   • File associations
+│           │   │   • Post-install hooks
+│           │   │
+│           │   └── license.txt                  [EULA Agreement]
+│           │       • End user license terms
+│           │       • Copyright notice
+│           │       • Usage restrictions
+│           │
+│           └── data/                            [Application files - auto-populated]
+│               • RadarVisualization.exe
+│               • Qt DLLs (Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll)
+│               • platforms/qwindows.dll
+│               • MSVC runtime DLLs
+│               • Application resources
+│               (Files copied here during build by build_installer.bat)
+│
+├── output/                                      [Generated installers - created by build script]
+│   └── RadarVisualization-Setup-1.0.0.exe      [Final single-run installer]
+│
+├── BUILD SCRIPTS:
+│   ├── build_installer.bat                      [Main build automation]
+│   │   [1] Cleans previous build
+│   │   [2] Copies deployed app to data/
+│   │   [3] Verifies required files
+│   │   [4] Runs binarycreator
+│   │   [5] Generates installer in output/
+│   │
+│   ├── test_installer.bat                       [Testing automation]
+│   │   Modes: gui, silent, cli, uninstall
+│   │
+│   └── silent_install.qs                        [Unattended installation script]
+│       • Auto-accepts license
+│       • Uses default/custom paths
+│       • Skips user interaction
+│
+└── DOCUMENTATION:
+    ├── README.md                                [Project overview and quick start]
+    ├── INSTALLER_README.md                      [Comprehensive documentation]
+    │   • Complete setup instructions
+    │   • Customization guide
+    │   • Best practices
+    │   • Advanced scenarios
+    │   • Enterprise deployment strategies
+    │
+    ├── TROUBLESHOOTING.md                       [Problem solving guide]
+    │   • Common build errors
+    │   • Installation issues
+    │   • Runtime problems
+    │   • Diagnostic commands
+    │
+    ├── DEPLOYMENT_CHECKLIST.md                  [QA verification checklist]
+    │   • Pre-build requirements
+    │   • Testing scenarios
+    │   • Distribution preparation
+    │   • Post-deployment monitoring
+    │
+    ├── QUICK_REFERENCE.md                       [Command reference card]
+    │   • Essential commands
+    │   • Quick fixes
+    │   • Variable references
+    │
+    └── .gitignore                               [Git exclusions]
+        • output/ directory
+        • data/ contents
+        • Temporary files
+
+================================================================================
+FILE CONTENTS SUMMARY:
+================================================================================
+
+CONFIG.XML (installer/config/config.xml):
+-----------------------------------------
+• Installer name: RadarVisualization
+• Version: 1.0.0
+• Publisher: Zoppler Systems
+• Target directory: @ApplicationsDir@/ZopplerRadar (C:\Program Files\ZopplerRadar)
+• Start menu: Zoppler Systems
+• Maintenance tool: MaintenanceTool.exe
+• Modern wizard style with 600x450 default size
+• Supports non-ASCII characters and spaces in paths
+• Optional run after install
+
+PACKAGE.XML (installer/packages/com.zoppler.radar/meta/package.xml):
+--------------------------------------------------------------------
+• Display name: Radar Visualization
+• Description: Advanced radar data visualization tool
+• Version: 1.0.0
+• Release date: 2026-02-04
+• License: End User License Agreement (license.txt)
+• Installation script: installscript.qs
+• Forced installation (cannot be deselected)
+• Essential component
+
+INSTALLSCRIPT.QS (installer/packages/com.zoppler.radar/meta/installscript.qs):
+------------------------------------------------------------------------------
+JavaScript-based installation logic:
+• Component lifecycle management
+• Desktop shortcut: "Radar Visualization.lnk"
+• Start menu shortcuts:
+  - Launch application
+  - Uninstaller
+• Registry file associations (.radar files)
+• Windows platform detection
+• Error handling for non-critical operations
+• Uninstallation hooks
+
+LICENSE.TXT (installer/packages/com.zoppler.radar/meta/license.txt):
+--------------------------------------------------------------------
+• Professional EULA template
+• Copyright © 2026 Zoppler Systems
+• Grant of license terms
+• Usage restrictions
+• Warranty disclaimer
+• Liability limitations
+• Support information
+
+================================================================================
+BUILD PROCESS WORKFLOW:
+================================================================================
+
+STEP 1: APPLICATION DEPLOYMENT
+-------------------------------
+Location: D:\deploy_app\
+Commands:
+  cd D:\RadarVisualization\build\Release
+  windeployqt --release --compiler-runtime RadarVisualization.exe
+  xcopy /E /I /Y * D:\deploy_app\
+
+Verification:
+  ✓ RadarVisualization.exe runs standalone
+  ✓ platforms\qwindows.dll exists
+  ✓ Qt DLLs present
+  ✓ MSVC runtime included
+
+STEP 2: INSTALLER BUILD
+------------------------
+Command: build_installer.bat [IFW_PATH]
+Process:
+  [1/4] Clean previous build
+        - Remove old data/
+        - Remove old output/
+  
+  [2/4] Copy deployed application
+        - Source: D:\deploy_app\
+        - Destination: installer/packages/com.zoppler.radar/data/
+        - Method: xcopy /E /I /Y /Q
+  
+  [3/4] Verify installation package
+        - Check RadarVisualization.exe exists
+        - Verify config.xml
+        - Verify package.xml
+  
+  [4/4] Build installer
+        - Tool: binarycreator
+        - Mode: --offline-only
+        - Config: installer/config/config.xml
+        - Packages: installer/packages/
+        - Output: output/RadarVisualization-Setup-1.0.0.exe
+
+Expected Output:
+  • Installer size: 50-150 MB (typical)
+  • Build time: 2-5 minutes
+  • Single executable file
+
+STEP 3: TESTING
+---------------
+Command: test_installer.bat [mode]
+
+Modes:
+  gui       → Interactive installation wizard
+  silent    → Unattended installation using silent_install.qs
+  cli       → Command-line with parameters
+  uninstall → Maintenance tool uninstallation
+
+Verification:
+  ✓ Installation completes without errors
+  ✓ Application launches successfully
+  ✓ Desktop shortcut created
+  ✓ Start menu entries created
+  ✓ Uninstaller accessible
+  ✓ Complete removal on uninstall
+
+STEP 4: DISTRIBUTION
+--------------------
+Location: output/RadarVisualization-Setup-1.0.0.exe
+
+Distribution methods:
+  • Direct download (company server)
+  • Network share (enterprise deployment)
+  • Physical media (DVD/USB for offline)
+  • Silent deployment (Group Policy/SCCM)
+
+Security:
+  • Generate SHA256: certutil -hashfile [installer] SHA256
+  • Code signing (recommended for production)
+  • Antivirus whitelisting if needed
+
+================================================================================
+INSTALLATION DETAILS:
+================================================================================
+
+DEFAULT INSTALLATION:
+---------------------
+• Installation path: C:\Program Files\ZopplerRadar\
+• Executable: C:\Program Files\ZopplerRadar\RadarVisualization.exe
+• Maintenance tool: C:\Program Files\ZopplerRadar\MaintenanceTool.exe
+• Desktop shortcut: %USERPROFILE%\Desktop\Radar Visualization.lnk
+• Start menu: %APPDATA%\Microsoft\Windows\Start Menu\Programs\Zoppler Systems\
+  - Radar Visualization.lnk
+  - Uninstall Radar Visualization.lnk
+
+INSTALLATION MODES:
+-------------------
+1. GUI (Interactive):
+   RadarVisualization-Setup-1.0.0.exe
+
+2. Silent (No interaction):
+   RadarVisualization-Setup-1.0.0.exe --script silent_install.qs
+
+3. CLI (Custom path):
+   RadarVisualization-Setup-1.0.0.exe --root "C:\Custom" --accept-licenses --confirm-command install
+
+4. Verbose (With logging):
+   RadarVisualization-Setup-1.0.0.exe --verbose > install.log 2>&1
+
+UNINSTALLATION:
+---------------
+1. GUI: Run MaintenanceTool.exe or use Start Menu uninstaller
+2. Silent: MaintenanceTool.exe --uninstall --confirm-command uninstall
+3. Windows: Settings > Apps > Radar Visualization > Uninstall
+
+================================================================================
+CUSTOMIZATION POINTS:
+================================================================================
+
+VERSION UPDATE (3 files):
+-------------------------
+1. installer/config/config.xml
+   <Version>1.0.0</Version>
+
+2. installer/packages/com.zoppler.radar/meta/package.xml
+   <Version>1.0.0</Version>
+   <ReleaseDate>2026-02-04</ReleaseDate>
+
+3. build_installer.bat
+   set INSTALLER_NAME=RadarVisualization-Setup-1.0.0.exe
+
+INSTALLATION PATH:
+------------------
+Edit installer/config/config.xml:
+  <TargetDir>@ApplicationsDir@/CustomFolder</TargetDir>
+
+Variables:
+  @ApplicationsDir@ = C:\Program Files
+  @HomeDir@ = User home directory
+  @RootDir@ = C:\
+
+START MENU FOLDER:
+------------------
+Edit installer/config/config.xml:
+  <StartMenuDir>Custom Company Name</StartMenuDir>
+
+LICENSE TEXT:
+-------------
+Edit installer/packages/com.zoppler.radar/meta/license.txt
+
+CUSTOM INSTALLATION LOGIC:
+--------------------------
+Edit installer/packages/com.zoppler.radar/meta/installscript.qs
+Add operations in Component.prototype.createOperations()
+
+================================================================================
+DEPLOYMENT SCENARIOS:
+================================================================================
+
+SINGLE WORKSTATION:
+-------------------
+Copy installer to target machine and run interactively or silently.
+
+ENTERPRISE NETWORK:
+-------------------
+1. Place installer on network share
+2. Deploy via Group Policy or SCCM
+3. Use silent installation with logging:
+   \\server\share\installer.exe --script silent_install.qs --verbose > %COMPUTERNAME%-install.log
+
+OFFLINE/SECURE ENVIRONMENT:
+---------------------------
+1. Burn installer to DVD/USB
+2. Transfer to secure network
+3. Deploy using silent scripts
+4. No internet connectivity required (fully offline)
+
+UPGRADE EXISTING INSTALLATION:
+-------------------------------
+1. Increment version number
+2. Build new installer
+3. Run on systems with old version
+4. IFW automatically detects and offers upgrade
+
+================================================================================
+BEST PRACTICES:
+================================================================================
+
+BEFORE BUILDING:
+----------------
+✓ Test deployed application runs standalone
+✓ Verify all Qt dependencies included
+✓ Include MSVC runtime (windeployqt --compiler-runtime)
+✓ Check platforms/qwindows.dll exists
+✓ Update all version numbers
+✓ Review and update license.txt
+
+TESTING:
+--------
+✓ Test on clean Windows 10 VM (no Qt/dev tools)
+✓ Test on clean Windows 11 VM
+✓ Test offline (no internet connection)
+✓ Verify all shortcuts work
+✓ Test complete uninstallation
+✓ Test upgrade from previous version
+✓ Test silent installation
+✓ Check Windows Event Viewer for errors
+
+PRODUCTION:
+-----------
+✓ Sign installer with code signing certificate
+✓ Generate and publish SHA256 hash
+✓ Submit to antivirus vendors if needed
+✓ Document system requirements
+✓ Prepare installation guide for end users
+✓ Test on target environment systems
+✓ Plan rollback strategy
+
+MAINTENANCE:
+------------
+✓ Use semantic versioning (Major.Minor.Patch)
+✓ Keep package ID consistent for upgrades
+✓ Document changes in release notes
+✓ Archive installer binaries
+✓ Track installation success metrics
+✓ Update troubleshooting guide with known issues
+
+================================================================================
+TECHNICAL SPECIFICATIONS:
+================================================================================
+
+Qt Installer Framework:
+-----------------------
+• Version: 4.5+ (4.6.0 recommended)
+• Download: https://download.qt.io/official_releases/qt-installer-framework/
+• Installation: C:\Qt\QtIFW-4.6.0\
+• Binary: binarycreator.exe
+
+Target Platform:
+----------------
+• OS: Windows 10/11 (64-bit)
+• Architecture: x86_64
+• Disk space: ~200 MB
+• Privileges: User or Administrator (configurable)
+
+Build Platform:
+---------------
+• OS: Windows 10/11
+• Qt IFW: 4.5+
+• Disk space: ~500 MB for build process
+• Tools: Qt Installer Framework bin directory in PATH
+
+Application:
+------------
+• Name: RadarVisualization
+• Framework: Qt 6.x Widgets
+• Compiler: MSVC 64-bit
+• Deployment: windeployqt
+• Executable: RadarVisualization.exe
+
+Installer:
+----------
+• Type: Single-run offline installer
+• Format: Windows executable (.exe)
+• Size: 50-150 MB (typical, varies by dependencies)
+• Compression: Automatic (Qt IFW handles)
+• Platform: Windows 64-bit only
+
+Package Identifier:
+-------------------
+• Format: Reverse domain notation
+• ID: com.zoppler.radar
+• Company: Zoppler Systems
+• Product: Radar Visualization
+
+================================================================================
+SUPPORT AND RESOURCES:
+================================================================================
+
+Documentation:
+--------------
+• README.md - Project overview and quick start
+• INSTALLER_README.md - Complete comprehensive guide
+• TROUBLESHOOTING.md - Problem solving and diagnostics
+• DEPLOYMENT_CHECKLIST.md - QA and verification checklist
+• QUICK_REFERENCE.md - Command reference card
+• STRUCTURE_OVERVIEW.txt - This file (architecture overview)
+
+Official Resources:
+-------------------
+• Qt IFW Manual: https://doc.qt.io/qtinstallerframework/
+• Qt Deployment: https://doc.qt.io/qt-6/windows-deployment.html
+• Qt Forums: https://forum.qt.io/
+• IFW Tutorial: https://doc.qt.io/qtinstallerframework/ifw-tutorial.html
+• Scripting API: https://doc.qt.io/qtinstallerframework/scripting-api.html
+
+Tools:
+------
+• Dependency Walker: http://www.dependencywalker.com/
+• Process Monitor: https://docs.microsoft.com/sysinternals/downloads/procmon
+• DebugView: https://docs.microsoft.com/sysinternals/downloads/debugview
+
+Company Support:
+----------------
+• Company: Zoppler Systems
+• Email: support@zoppler.com
+• Website: https://www.zoppler.com
+
+================================================================================
+REPOSITORY INFORMATION:
+================================================================================
+
+Git Branch: cursor/radarvisualization-windows-installer-cd88
+Repository: QtInstallerSetup
+Author: Zoppler Systems Deployment Team
+Created: 2026-02-04
+Version: 1.0.0
+
+Files committed:
+• Complete Qt IFW directory structure
+• All configuration files (XML, QScript)
+• Build and test automation scripts
+• Comprehensive documentation suite
+• Professional EULA license
+• .gitignore for build artifacts
+
+================================================================================
+
+This setup provides a complete, production-ready solution for deploying
+RadarVisualization as a professional Windows installer suitable for enterprise
+and defense environments with full offline capability.
+
+For questions or issues, consult the documentation files or contact
+Zoppler Systems support team.
+
+================================================================================
+END OF STRUCTURE OVERVIEW
+================================================================================
